@@ -92,7 +92,7 @@ while(<IN>)
 	  my $exp_late_std2  = $line[47];
 	  $tpms{$ens_id}{'undiff SPG'} 		  = $exp_undiff_spg;
 	  $tpms{$ens_id}{'diff SPG'} 		  = $exp_diff_spg;
-	  $tpms{$ens_id}{'spermatocyte'} 	  = $exp_undiff_spg;
+	  $tpms{$ens_id}{'spermatocyte'} 	  = $exp_scyte;
 	  $tpms{$ens_id}{'early spermatid 1'} = $exp_early_std1;
 	  $tpms{$ens_id}{'early spermatid 2'} = $exp_early_std2;
 	  $tpms{$ens_id}{'late spermatid 1'}  = $exp_late_std1;
