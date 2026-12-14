@@ -4,14 +4,20 @@ use strict;
 use warnings;
 
 # REQUIREMENTS
-my $in_file1 = 'HPA/rna_tissue_hpa.tsv'; 	  # from https://v23.proteinatlas.org/about/download (transcript-level expression per tissue: gives nTPM in the testis)
-my $in_file2 = 'HPA/normal_tissue.tsv'; 	  # from https://v23.proteinatlas.org/about/download (protein-level expression per cell type)
+my $in_file1 = 'HPA/v23/rna_tissue_hpa.tsv';  # from https://v23.proteinatlas.org/about/download (transcript-level expression per tissue: gives nTPM in the testis)
+my $in_file2 = 'HPA/v23/normal_tissue.tsv';   # from https://v23.proteinatlas.org/about/download (protein-level expression per cell type)
 my $in_file3 = 'Ens112.gene_annotations.txt'; # from Ensembl BioMart (GRCh38.p14): Gene stable ID, Gene name, Gene description, Chromosome/scaffold name, Gene start (bp), Gene end (bp), Strand, Gene type, Phenotype description, Source name
 my $in_file4 = 'genes_with_human_specific_changes.txt'; # from Table S1 ("HHMCs": human-lineage high-frequency missense changes) of Kulwhilm 2019: a catalog of single nucleotide changes distinguishing modern humans from archaic hominins
-if (!(-e($in_file1))) { print "ERROR: cannot find $in_file1\n"; exit 1; }
-if (!(-e($in_file2))) { print "ERROR: cannot find $in_file2\n"; exit 1; }
-if (!(-e($in_file3))) { print "ERROR: cannot find $in_file3\n"; exit 1; }
-if (!(-e($in_file4))) { print "ERROR: cannot find $in_file3\n"; exit 1; }
+my $fatal    = 0;
+if (!(-e($in_file1))) { $fatal++; print "ERROR: cannot find $in_file1\n"; }
+if (!(-e($in_file2))) { $fatal++; print "ERROR: cannot find $in_file2\n"; }
+if (!(-e($in_file3))) { $fatal++; print "ERROR: cannot find $in_file3\n"; }
+if (!(-e($in_file4))) { $fatal++; print "ERROR: cannot find $in_file3\n"; }
+exit 1 if ($fatal > 0);
+
+# PARAMETERS
+my @selfish_genes = ("ARID1B","BCAS3","BRAF","CBL","CERT1","CSNK2A1","CTBP1","CTNNB1","DYRK1A","FGFR2","FGFR3","FOXG1","G3BP1","GNB1","GRIN2B","HRAS","KCNA1","KDM5B","KRAS","MAP2K1","MAP2K2","MIB1","MTOR","NARS1","NF1","NRAS","PACS1","PACS2","PPP1CB","PPP2R5D","PSMC5","PTEN","PTPN11","RAF1","RET","SHOC2","SMAD4","SOS1","SPRY2","TCF7L2","TNPO3");
+my %selfish_genes = map {$_ => 1} @selfish_genes;
 
 # OUTPUT
 my $out_file = 'germline_expression_at_protein_level_of_genes_with_human_specific_changes.txt';
@@ -25,7 +31,8 @@ print OUT "Protein expression in somatic testicular cells? (yes/no/no data)\t";
 print OUT "Protein expression in cells in seminiferous ducts?\tProtein expression in Leydig cells?\t";
 print OUT "Protein expression in Sertoli cells?\tProtein expression in peritubular cells?\tProtein expression in spermatogonial cells?\tProtein expression in preleptotene spermatocytes?\tProtein expression in pachytene spermatocytes?\tProtein expression in early or rounded spermatids?\tProtein expression in late or elongated spermatids?\t";
 print OUT "If protein is only expressed in one testicular cell type (somatic or germline), what is it? (given only when staining was performed for specific germ cell types)\t";
-print OUT "If protein is only expressed in one germ cell type, what is it? (given only when staining was performed for specific germ cell types)\n";
+print OUT "If protein is only expressed in one germ cell type, what is it? (given only when staining was performed for specific germ cell types)\t";
+print OUT "Is this a gene in which selfish spermatogonial mutations have been previously identified?\n";
 
 # STORE TRANSCRIPT-LEVEL EXPRESSION PER TISSUE ("nTPM")
 my %tpms = ();
@@ -223,7 +230,9 @@ while((my $gene_id,my $irrel)=each(%genes))
 	  elsif ($reliability eq 'uncertain')
 		{ $no_with_no_reliable_data++; } # this will be incremented only if there is uncertain data
 	  
-	  my $out_line = "$gene_name\t$gene_id\t$gene_desc\t$testis_ntpm\t$was_specific_germ_cell_staining_performed\t$reliability\t$in_germline\t$in_somatic\t$exp_duct\t$exp_Leydig\t$exp_Sertoli\t$exp_peritubular\t$exp_spg\t$exp_prelep\t$exp_pachy\t$exp_std_early\t$exp_std_late\t$unique_cell_type\t$unique_germ_cell_type";
+	  my $is_selfish = 'no';
+	  if (exists($selfish_genes{$gene_name})) { $is_selfish = 'yes'; }
+	  my $out_line = "$gene_name\t$gene_id\t$gene_desc\t$testis_ntpm\t$was_specific_germ_cell_staining_performed\t$reliability\t$in_germline\t$in_somatic\t$exp_duct\t$exp_Leydig\t$exp_Sertoli\t$exp_peritubular\t$exp_spg\t$exp_prelep\t$exp_pachy\t$exp_std_early\t$exp_std_late\t$unique_cell_type\t$unique_germ_cell_type\t$is_selfish";
 	  $out_lines{$gene_name}{$gene_id} = $out_line;
 	  $gene_ids_seen{$gene_id}++;
 	}
@@ -263,7 +272,7 @@ my $pc_expressed_in_stid 		   = sprintf("%.2f",(($no_expressed_in_stid/$no_stain
 
 print OUT "\n";
 print OUT "no. of genes seen:\t$no_of_genes_with_uncertain\n";
-print OUT "no. of genes with whose protein expression data is usable, i.e. not classified as 'uncertain':\t$no_with_no_reliable_data ($pc_with_no_reliable_data%)\n";
+print OUT "no. of genes whose protein expression data is unusable, i.e. classified as 'uncertain':\t$no_with_no_reliable_data ($pc_with_no_reliable_data%)\n";
 print OUT "no. of genes seen, excluding those with no usable data:\t$no_of_genes_excl_uncertain\n";
 print OUT "no. of genes where antibody staining was performed for at least one of five germ cell types (because the gene has testis-enriched transcript expression):\t$no_stained_for_germ_cells ($pc_stained_for_germ_cells%)\n";
 print OUT "no. of genes where antibody staining was only performed for the vaguer category of 'seminiferous ducts':\t$no_stained_for_ducts ($pc_stained_for_ducts%)\n";
