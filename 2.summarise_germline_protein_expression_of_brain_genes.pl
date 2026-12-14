@@ -7,8 +7,8 @@ use warnings;
 my $conservative = 'no'; # 'yes'; # conservative criteria are to restrict analysis only to those genes associated with a defined brain phenotype: macro/megalencephaly, autism, schizophrenia, epilepsy, brain weight
 
 # REQUIREMENTS
-my $in_file1 = 'HPA/rna_tissue_hpa.tsv'; 	  # from https://v23.proteinatlas.org/about/download # transcript-level expression per tissue: gives nTPM in the testis
-my $in_file2 = 'HPA/normal_tissue.tsv'; 	  # from https://v23.proteinatlas.org/about/download # protein-level expression per cell type
+my $in_file1 = 'HPA/v23/rna_tissue_hpa.tsv';  # from https://www.proteinatlas.org/about/download # transcript-level expression per tissue: gives nTPM in the testis
+my $in_file2 = 'HPA/v23/normal_tissue.tsv';   # from https://www.proteinatlas.org/about/download # protein-level expression per cell type
 my $in_file3 = 'Ens112.gene_annotations.txt'; # from Ensembl BioMart (GRCh38.p14): Gene stable ID, Gene name, Gene description, Chromosome/scaffold name, Gene start (bp), Gene end (bp), Strand, Gene type, Phenotype description, Source name
 my $in_file4 = '';
 if ($conservative eq 'no')
@@ -21,31 +21,36 @@ if (!(-e($in_file3))) { print "ERROR: cannot find $in_file3\n"; exit 1; }
 if (!(-e($in_file4))) { print "ERROR: cannot find $in_file4\n"; exit 1; }
 
 # OUTPUT
-my $out_file = '';
+my $out_file1 = ''; my $out_file2 = '';
 if ($conservative eq 'no')
-	{ $out_file = 'germline_expression_at_protein_level_of_brain_associated_genes.txt'; }
+	{ $out_file1 = 'germline_expression_at_protein_level_of_brain_associated_genes.txt';
+	  $out_file2 = 'data_for_making_barplot_of_germline_expression_of_brain_associated_genes.txt';
+	}
 elsif ($conservative eq 'yes')
-	{ $out_file = 'germline_expression_at_protein_level_of_brain_associated_genes.conservative.txt'; }
-open(OUT,'>',$out_file) or die $!;
-print OUT "Gene name\tEnsembl gene ID\tDescription\t";
-print OUT "RNA expression in testis (nTPM)\t";
-print OUT "Was antibody staining performed for specific germ cell types? (yes/no)\t";
-print OUT "Reliability classification for protein expression data\t";
-print OUT "Protein expression in the germline? (yes/probably/no/no data)\t";
-print OUT "Protein expression in somatic testicular cells? (yes/no/no data)\t";
-print OUT "Protein expression in cells in seminiferous ducts?\tProtein expression in Leydig cells?\t";
-print OUT "Protein expression in Sertoli cells?\tProtein expression in peritubular cells?\tProtein expression in spermatogonial cells?\tProtein expression in preleptotene spermatocytes?\tProtein expression in pachytene spermatocytes?\tProtein expression in early or rounded spermatids?\tProtein expression in late or elongated spermatids?\t";
-print OUT "If protein is only expressed in one testicular cell type (somatic or germline), what is it? (given only when staining was performed for specific germ cell types)\t";
-print OUT "If protein is only expressed in one germ cell type, what is it? (given only when staining was performed for specific germ cell types)\t";
-print OUT "Reference(s)\t";
-print OUT "Associated with macrocephaly or megalencephaly (in Bastos 2022 or DeCasien 2022)?\t";
-print OUT "Associated with autism (in Qiu 2022, Rylaarsdam 2019, Sanders 2015, Satterstrom 2020, or SFARI 2025)?\t";
-print OUT "Associated with schizophrenia (in Ripke 2014, Singh 2022 or Owen 2023)?\t";
-print OUT "Associated with epilepsy (in Perucca 2020, Thakran 2020 or Rastin 2023)?\t";
-print OUT "Associated with intelligence or educational attainment (in Lee 2018 or Savage 2018)?\t"; # if $conservative eq 'yes', this column will always be empty
-print OUT "Associated with brain weight (in Boddy 2017 or Seidlitz 2023)?\t";
-print OUT "Associated with a human-accelerated region (in Wei 2019)?\t"; # if $conservative eq 'yes', this column will always be empty
-print OUT "No. of SPECIFIC associations\n";
+	{ $out_file1 = 'germline_expression_at_protein_level_of_brain_associated_genes.conservative.txt';
+	  $out_file2 = 'data_for_making_barplot_of_germline_expression_of_brain_associated_genes.conservative.txt';
+	}
+open(OUT1,'>',$out_file1) or die $!; open(OUT2,'>',$out_file2) or die $!;
+print OUT1 "Gene name\tEnsembl gene ID\tDescription\t";
+print OUT1 "RNA expression in human testis (nTPM)\t";
+print OUT1 "Was antibody staining performed for specific germ cell types? (yes/no)\t";
+print OUT1 "Reliability classification for protein expression data\t";
+print OUT1 "Protein expression in the germline? (yes/probably/no/no data)\t";
+print OUT1 "Protein expression in somatic testicular cells? (yes/no/no data)\t";
+print OUT1 "Protein expression in cells in seminiferous ducts?\tProtein expression in Leydig cells?\t";
+print OUT1 "Protein expression in Sertoli cells?\tProtein expression in peritubular cells?\tProtein expression in spermatogonial cells?\tProtein expression in preleptotene spermatocytes?\tProtein expression in pachytene spermatocytes?\tProtein expression in early or rounded spermatids?\tProtein expression in late or elongated spermatids?\t";
+print OUT1 "If protein is only expressed in one testicular cell type (somatic or germline), what is it? (given only when staining was performed for specific germ cell types)\t";
+print OUT1 "If protein is only expressed in one germ cell type, what is it? (given only when staining was performed for specific germ cell types)\t";
+print OUT1 "Reference(s)\t";
+print OUT1 "Associated with macrocephaly or megalencephaly (in Bastos 2022 or DeCasien 2022)? [explicit brain-associated phenotype]\t";
+print OUT1 "Associated with autism (in Qiu 2022, Rylaarsdam 2019, Sanders 2015, Satterstrom 2020 or SFARI 2025)? [explicit brain-associated phenotype]\t";
+print OUT1 "Associated with schizophrenia (in Ripke 2014, Singh 2022 or Owen 2023)? [explicit brain-associated phenotype]\t";
+print OUT1 "Associated with epilepsy (in Perucca 2020, Thakran 2020 or Rastin 2023)? [explicit brain-associated phenotype]\t";
+print OUT1 "Associated with brain weight (in Boddy 2017 or Seidlitz 2023)? [explicit brain-associated phenotype]\t";
+print OUT1 "Associated with intelligence or educational attainment (in Lee 2018 or Savage 2018) [suggestive brain-associated phenotype]?\t"; # if $conservative eq 'yes', this column will always be empty
+print OUT1 "Associated with a human-accelerated region (in Wei 2019)? [suggestive brain-associated phenotype]\t"; # if $conservative eq 'yes', this column will always be empty
+print OUT1 "No. of SPECIFIC associations\n";
+print OUT2 "Gene category\tNumber\n";
 
 # STORE TRANSCRIPT-LEVEL EXPRESSION PER TISSUE ("nTPM")
 my %tpms = ();
@@ -337,7 +342,7 @@ while(<IN>)
 			}
 		}
 
-	  my $out_line = "$gene_name\t$gene_id\t$gene_desc\t$testis_ntpm\t$was_specific_germ_cell_staining_performed\t$reliability\t$in_germline\t$in_somatic\t$exp_duct\t$exp_Leydig\t$exp_Sertoli\t$exp_peritubular\t$exp_spg\t$exp_prelep\t$exp_pachy\t$exp_std_early\t$exp_std_late\t$unique_cell_type\t$unique_germ_cell_type\t$refs\t$associated_macro\t$associated_autism\t$associated_schizo\t$associated_epilep\t$associated_iq_ea\t$associated_weight\t$associated_har\t$no_of_associations";
+	  my $out_line = "$gene_name\t$gene_id\t$gene_desc\t$testis_ntpm\t$was_specific_germ_cell_staining_performed\t$reliability\t$in_germline\t$in_somatic\t$exp_duct\t$exp_Leydig\t$exp_Sertoli\t$exp_peritubular\t$exp_spg\t$exp_prelep\t$exp_pachy\t$exp_std_early\t$exp_std_late\t$unique_cell_type\t$unique_germ_cell_type\t$refs\t$associated_macro\t$associated_autism\t$associated_schizo\t$associated_epilep\t$associated_weight\t$associated_iq_ea\t$associated_har\t$no_of_associations";
 	  $out_lines{$gene_name}{$gene_id} = $out_line;
 	  $gene_ids_seen{$gene_id}++;
 	}
@@ -360,7 +365,7 @@ foreach my $gene_name (@sorted_gene_names)
 	  my $num_gene_ids = @sorted_gene_ids;
 	  foreach my $gene_id (@sorted_gene_ids)
 		{ if ($num_gene_ids > 1) { print "$gene_name is associated with ID $gene_id\n"; }
-		  print OUT "$out_lines{$gene_name}{$gene_id}\n";
+		  print OUT1 "$out_lines{$gene_name}{$gene_id}\n";
 		  $num_printed++;
 		}
 	}
@@ -462,61 +467,73 @@ print "\n";
 print "no. of genes with protein expression data, explicit staining for germ cells, and 2 or more specific associations (with the brain or a human-accelerated region) that have protein-level expression ONLY in spermatids: $no_brain_genes_2_only_in_stid ($pc_brain_genes_2_only_in_stid%)\n";
 print "no. of genes with protein expression data, explicit staining for germ cells, and 3 or more specific associations (with the brain or a human-accelerated region) that have protein-level expression ONLY in spermatids: $no_brain_genes_3_only_in_stid ($pc_brain_genes_3_only_in_stid%)\n";
 print "no. of genes with protein expression data, explicit staining for germ cells, and 4 or more specific associations (with the brain or a human-accelerated region) that have protein-level expression ONLY in spermatids: $no_brain_genes_4_only_in_stid ($pc_brain_genes_4_only_in_stid%)\n";
-print OUT "\n";
-print OUT "no. of genes seen:\t$no_of_genes_with_uncertain\n";
-print OUT "no. of genes with no protein expression data or no protein expression data classified other than 'uncertain':\t$no_with_no_data_or_no_certain_data ($pc_with_no_data%)\n";
-print OUT "no. of genes seen, excluding those with no data or data classified as 'uncertain':\t$no_of_genes_seen_excl_no_data\n";
-print OUT "no. of genes where antibody staining was performed for at least one of five germ cell types (because the gene has testis-enriched transcript expression):\t$no_stained_for_germ_cells ($pc_stained_for_germ_cells%)\n";
-print OUT "no. of genes where antibody staining was only performed for the vaguer category of 'seminiferous ducts':\t$no_stained_for_ducts ($pc_stained_for_ducts%)\n";
-print OUT "no. of genes with detectable somatic expression (applies regardless of whether we stain for ducts or germ cells as we look at Leydig cells in both):\t$no_expressed_in_soma ($pc_expressed_in_soma%)\n";
-print OUT "no. of genes with probable OR detectable germline expression (counting all genes irrespective of whether staining was performed only for ducts or for specific germ cells):\t$no_prob_or_def_in_germline ($pc_prob_or_def_in_germline%)\n";
-print OUT "no. of genes with probable germline expression (only applicable when we stain for ducts):\t$no_prob_in_germline ($pc_prob_in_germline%)\n";
-print OUT "no. of genes with detectable germline expression (only applicable when we stain explicitly for germ cells):\t$no_expressed_in_germline ($pc_expressed_in_germline%)\n";
-print OUT "no. of genes with detectable germline expression that are only expressed in the germline, not the soma (only applicable when we stain explicitly for germ cells):\t$no_expressed_only_in_germline ($pc_expressed_only_in_germline%)\n";
-print OUT "no. of genes with detectable germline expression that are expressed in all germ cell types (only applicable when we stain explicitly for germ cells):\t$no_expressed_in_all_germ_cells ($pc_expressed_in_all_germ_cells%)\n";
-print OUT "\n";
-print OUT "no. of genes with detectable germline expression that are expressed in spermatogonia (i.e. pre-meiosis) (only applicable when we stain explicitly for germ cells):\t$no_expressed_in_spg ($pc_expressed_in_spg%)\n";
-print OUT "no. of genes with detectable germline expression that are expressed in spermatocytes (i.e. meiosis) (only applicable when we stain explicitly for germ cells):\t$no_expressed_in_scyte ($pc_expressed_in_scyte%)\n";
-print OUT "no. of genes with detectable germline expression that are expressed in spermatids (i.e. post-meiosis) (only applicable when we stain explicitly for germ cells):\t$no_expressed_in_stid ($pc_expressed_in_stid%)\n";
-print OUT "\n";
-print OUT "no. of genes with detectable germline expression that are ONLY expressed in spermatogonia (i.e. pre-meiosis) (only applicable when we stain explicitly for germ cells):\t$no_only_expressed_in_spg ($pc_only_expressed_in_spg%)\n";
-print OUT "no. of genes with detectable germline expression that are ONLY expressed in spermatocytes (i.e. meiosis) (only applicable when we stain explicitly for germ cells):\t$no_only_expressed_in_scyte ($pc_only_expressed_in_scyte%)\n";
-print OUT "no. of genes with detectable germline expression that are ONLY expressed in spermatids (i.e. post-meiosis) (only applicable when we stain explicitly for germ cells):\t$no_only_expressed_in_stid ($pc_only_expressed_in_stid%)\n";
-print OUT "\n";
-print OUT "no. of genes with protein expression data and 2 or more specific associations (with the brain or a human-accelerated region):\t$no_of_genes_with_2plus_brain\n";
-print OUT "no. of genes with protein expression data and 2 or more specific associations (with the brain or a human-accelerated region) that have probable or confirmed germline expression:\t$no_brain_genes_2_in_germline ($pc_brain_genes_2_in_germline%)\n";
-print OUT "no. of genes with protein expression data and 3 or more specific associations (with the brain or a human-accelerated region):\t$no_of_genes_with_3plus_brain\n";
-print OUT "no. of genes with protein expression data and 3 or more specific associations (with the brain or a human-accelerated region) that have probable or confirmed germline expression:\t$no_brain_genes_3_in_germline ($pc_brain_genes_3_in_germline%)\n";
-print OUT "no. of genes with protein expression data and 4 or more specific associations (with the brain or a human-accelerated region):\t$no_of_genes_with_4plus_brain\n";
-print OUT "no. of genes with protein expression data and 4 or more specific associations (with the brain or a human-accelerated region) that have probable or confirmed germline expression:\t$no_brain_genes_4_in_germline ($pc_brain_genes_4_in_germline%)\n";
-print OUT "\n";
-print OUT "no. of genes with protein expression data, explicit staining for germ cells, and 2 or more specific associations (with the brain or a human-accelerated region):\t$no_of_genes_with_2plus_brain_specific_staining\n";
-print OUT "no. of genes with protein expression data, explicit staining for germ cells, and 2 or more specific associations (with the brain or a human-accelerated region) have protein-level expression in spermatogonia:\t$no_brain_genes_2_in_spg ($pc_brain_genes_2_in_spg%)\n";
-print OUT "no. of genes with protein expression data, explicit staining for germ cells, and 2 or more specific associations (with the brain or a human-accelerated region) have protein-level expression in spermatocytes:\t$no_brain_genes_2_in_scyte ($pc_brain_genes_2_in_scyte%)\n";
-print OUT "no. of genes with protein expression data, explicit staining for germ cells, and 2 or more specific associations (with the brain or a human-accelerated region) have protein-level expression in spermatids:\t$no_brain_genes_2_in_stid ($pc_brain_genes_2_in_stid%)\n";
-print OUT "\n";
-print OUT "no. of genes with protein expression data, explicit staining for germ cells, and 3 or more specific associations (with the brain or a human-accelerated region) and protein expression data:\t$no_of_genes_with_3plus_brain_specific_staining\n";
-print OUT "no. of genes with protein expression data, explicit staining for germ cells, and 3 or more specific associations (with the brain or a human-accelerated region) have protein-level expression in spermatogonia:\t$no_brain_genes_3_in_spg ($pc_brain_genes_3_in_spg%)\n";
-print OUT "no. of genes with protein expression data, explicit staining for germ cells, and 3 or more specific associations (with the brain or a human-accelerated region) have protein-level expression in spermatocytes:\t$no_brain_genes_3_in_scyte ($pc_brain_genes_3_in_scyte%)\n";
-print OUT "no. of genes with protein expression data, explicit staining for germ cells, and 3 or more specific associations (with the brain or a human-accelerated region) have protein-level expression in spermatids:\t$no_brain_genes_3_in_stid ($pc_brain_genes_3_in_stid%)\n";
-print OUT "\n";
-print OUT "no. of genes with protein expression data, explicit staining for germ cells, and 4 or more specific associations (with the brain or a human-accelerated region):\t$no_of_genes_with_4plus_brain_specific_staining\n";
-print OUT "no. of genes with protein expression data, explicit staining for germ cells, and 4 or more specific associations (with the brain or a human-accelerated region) have protein-level expression in spermatogonia:\t$no_brain_genes_4_in_spg ($pc_brain_genes_4_in_spg%)\n";
-print OUT "no. of genes with protein expression data, explicit staining for germ cells, and 4 or more specific associations (with the brain or a human-accelerated region) have protein-level expression in spermatocytes:\t$no_brain_genes_4_in_scyte ($pc_brain_genes_4_in_scyte%)\n";
-print OUT "no. of genes with protein expression data, explicit staining for germ cells, and 4 or more specific associations (with the brain or a human-accelerated region) have protein-level expression in spermatids:\t$no_brain_genes_4_in_stid ($pc_brain_genes_4_in_stid%)\n";
-print OUT "\n";
-print OUT "no. of genes with protein expression data, explicit staining for germ cells, and 2 or more specific associations (with the brain or a human-accelerated region) that have protein-level expression ONLY in spermatogonia:\t$no_brain_genes_2_only_in_spg ($pc_brain_genes_2_only_in_spg%)\n";
-print OUT "no. of genes with protein expression data, explicit staining for germ cells, and 3 or more specific associations (with the brain or a human-accelerated region) that have protein-level expression ONLY in spermatogonia:\t$no_brain_genes_3_only_in_spg ($pc_brain_genes_3_only_in_spg%)\n";
-print OUT "no. of genes with protein expression data, explicit staining for germ cells, and 4 or more specific associations (with the brain or a human-accelerated region) that have protein-level expression ONLY in spermatogonia:\t$no_brain_genes_4_only_in_spg ($pc_brain_genes_4_only_in_spg%)\n";
-print OUT "\n";
-print OUT "no. of genes with protein expression data, explicit staining for germ cells, and 2 or more specific associations (with the brain or a human-accelerated region) that have protein-level expression ONLY in spermatocytes:\t$no_brain_genes_2_only_in_scyte ($pc_brain_genes_2_only_in_scyte%)\n";
-print OUT "no. of genes with protein expression data, explicit staining for germ cells, and 3 or more specific associations (with the brain or a human-accelerated region) that have protein-level expression ONLY in spermatocytes:\t$no_brain_genes_3_only_in_scyte ($pc_brain_genes_3_only_in_scyte%)\n";
-print OUT "no. of genes with protein expression data, explicit staining for germ cells, and 4 or more specific associations (with the brain or a human-accelerated region) that have protein-level expression ONLY in spermatocytes:\t$no_brain_genes_4_only_in_scyte ($pc_brain_genes_4_only_in_scyte%)\n";
-print OUT "\n";
-print OUT "no. of genes with protein expression data, explicit staining for germ cells, and 2 or more specific associations (with the brain or a human-accelerated region) that have protein-level expression ONLY in spermatids:\t$no_brain_genes_2_only_in_stid ($pc_brain_genes_2_only_in_stid%)\n";
-print OUT "no. of genes with protein expression data, explicit staining for germ cells, and 3 or more specific associations (with the brain or a human-accelerated region) that have protein-level expression ONLY in spermatids:\t$no_brain_genes_3_only_in_stid ($pc_brain_genes_3_only_in_stid%)\n";
-print OUT "no. of genes with protein expression data, explicit staining for germ cells, and 4 or more specific associations (with the brain or a human-accelerated region) that have protein-level expression ONLY in spermatids:\t$no_brain_genes_4_only_in_stid ($pc_brain_genes_4_only_in_stid%)\n";
-close(OUT) or die $!;
+print OUT1 "\n";
+print OUT1 "no. of genes seen:\t$no_of_genes_with_uncertain\n";
+print OUT1 "no. of genes with no protein expression data or no protein expression data classified other than 'uncertain':\t$no_with_no_data_or_no_certain_data ($pc_with_no_data%)\n";
+print OUT1 "no. of genes seen, excluding those with no data or data classified as 'uncertain':\t$no_of_genes_seen_excl_no_data\n";
+print OUT1 "no. of genes where antibody staining was performed for at least one of five germ cell types (because the gene has testis-enriched transcript expression):\t$no_stained_for_germ_cells ($pc_stained_for_germ_cells%)\n";
+print OUT1 "no. of genes where antibody staining was only performed for the vaguer category of 'seminiferous ducts':\t$no_stained_for_ducts ($pc_stained_for_ducts%)\n";
+print OUT1 "no. of genes with detectable somatic expression (applies regardless of whether we stain for ducts or germ cells as we look at Leydig cells in both):\t$no_expressed_in_soma ($pc_expressed_in_soma%)\n";
+print OUT1 "no. of genes with probable OR detectable germline expression (counting all genes irrespective of whether staining was performed only for ducts or for specific germ cells):\t$no_prob_or_def_in_germline ($pc_prob_or_def_in_germline%)\n";
+print OUT1 "no. of genes with probable germline expression (only applicable when we stain for ducts):\t$no_prob_in_germline ($pc_prob_in_germline%)\n";
+print OUT1 "no. of genes with detectable germline expression (only applicable when we stain explicitly for germ cells):\t$no_expressed_in_germline ($pc_expressed_in_germline%)\n";
+print OUT1 "no. of genes with detectable germline expression that are only expressed in the germline, not the soma (only applicable when we stain explicitly for germ cells):\t$no_expressed_only_in_germline ($pc_expressed_only_in_germline%)\n";
+print OUT1 "no. of genes with detectable germline expression that are expressed in all germ cell types (only applicable when we stain explicitly for germ cells):\t$no_expressed_in_all_germ_cells ($pc_expressed_in_all_germ_cells%)\n";
+print OUT1 "\n";
+print OUT1 "no. of genes with detectable germline expression that are expressed in spermatogonia (i.e. pre-meiosis) (only applicable when we stain explicitly for germ cells):\t$no_expressed_in_spg ($pc_expressed_in_spg%)\n";
+print OUT1 "no. of genes with detectable germline expression that are expressed in spermatocytes (i.e. meiosis) (only applicable when we stain explicitly for germ cells):\t$no_expressed_in_scyte ($pc_expressed_in_scyte%)\n";
+print OUT1 "no. of genes with detectable germline expression that are expressed in spermatids (i.e. post-meiosis) (only applicable when we stain explicitly for germ cells):\t$no_expressed_in_stid ($pc_expressed_in_stid%)\n";
+print OUT1 "\n";
+print OUT1 "no. of genes with detectable germline expression that are ONLY expressed in spermatogonia (i.e. pre-meiosis) (only applicable when we stain explicitly for germ cells):\t$no_only_expressed_in_spg ($pc_only_expressed_in_spg%)\n";
+print OUT1 "no. of genes with detectable germline expression that are ONLY expressed in spermatocytes (i.e. meiosis) (only applicable when we stain explicitly for germ cells):\t$no_only_expressed_in_scyte ($pc_only_expressed_in_scyte%)\n";
+print OUT1 "no. of genes with detectable germline expression that are ONLY expressed in spermatids (i.e. post-meiosis) (only applicable when we stain explicitly for germ cells):\t$no_only_expressed_in_stid ($pc_only_expressed_in_stid%)\n";
+print OUT1 "\n";
+print OUT1 "no. of genes with protein expression data and 2 or more specific associations (with the brain or a human-accelerated region):\t$no_of_genes_with_2plus_brain\n";
+print OUT1 "no. of genes with protein expression data and 2 or more specific associations (with the brain or a human-accelerated region) that have probable or confirmed germline expression:\t$no_brain_genes_2_in_germline ($pc_brain_genes_2_in_germline%)\n";
+print OUT1 "no. of genes with protein expression data and 3 or more specific associations (with the brain or a human-accelerated region):\t$no_of_genes_with_3plus_brain\n";
+print OUT1 "no. of genes with protein expression data and 3 or more specific associations (with the brain or a human-accelerated region) that have probable or confirmed germline expression:\t$no_brain_genes_3_in_germline ($pc_brain_genes_3_in_germline%)\n";
+print OUT1 "no. of genes with protein expression data and 4 or more specific associations (with the brain or a human-accelerated region):\t$no_of_genes_with_4plus_brain\n";
+print OUT1 "no. of genes with protein expression data and 4 or more specific associations (with the brain or a human-accelerated region) that have probable or confirmed germline expression:\t$no_brain_genes_4_in_germline ($pc_brain_genes_4_in_germline%)\n";
+print OUT1 "\n";
+print OUT1 "no. of genes with protein expression data, explicit staining for germ cells, and 2 or more specific associations (with the brain or a human-accelerated region):\t$no_of_genes_with_2plus_brain_specific_staining\n";
+print OUT1 "no. of genes with protein expression data, explicit staining for germ cells, and 2 or more specific associations (with the brain or a human-accelerated region) have protein-level expression in spermatogonia:\t$no_brain_genes_2_in_spg ($pc_brain_genes_2_in_spg%)\n";
+print OUT1 "no. of genes with protein expression data, explicit staining for germ cells, and 2 or more specific associations (with the brain or a human-accelerated region) have protein-level expression in spermatocytes:\t$no_brain_genes_2_in_scyte ($pc_brain_genes_2_in_scyte%)\n";
+print OUT1 "no. of genes with protein expression data, explicit staining for germ cells, and 2 or more specific associations (with the brain or a human-accelerated region) have protein-level expression in spermatids:\t$no_brain_genes_2_in_stid ($pc_brain_genes_2_in_stid%)\n";
+print OUT1 "\n";
+print OUT1 "no. of genes with protein expression data, explicit staining for germ cells, and 3 or more specific associations (with the brain or a human-accelerated region) and protein expression data:\t$no_of_genes_with_3plus_brain_specific_staining\n";
+print OUT1 "no. of genes with protein expression data, explicit staining for germ cells, and 3 or more specific associations (with the brain or a human-accelerated region) have protein-level expression in spermatogonia:\t$no_brain_genes_3_in_spg ($pc_brain_genes_3_in_spg%)\n";
+print OUT1 "no. of genes with protein expression data, explicit staining for germ cells, and 3 or more specific associations (with the brain or a human-accelerated region) have protein-level expression in spermatocytes:\t$no_brain_genes_3_in_scyte ($pc_brain_genes_3_in_scyte%)\n";
+print OUT1 "no. of genes with protein expression data, explicit staining for germ cells, and 3 or more specific associations (with the brain or a human-accelerated region) have protein-level expression in spermatids:\t$no_brain_genes_3_in_stid ($pc_brain_genes_3_in_stid%)\n";
+print OUT1 "\n";
+print OUT1 "no. of genes with protein expression data, explicit staining for germ cells, and 4 or more specific associations (with the brain or a human-accelerated region):\t$no_of_genes_with_4plus_brain_specific_staining\n";
+print OUT1 "no. of genes with protein expression data, explicit staining for germ cells, and 4 or more specific associations (with the brain or a human-accelerated region) have protein-level expression in spermatogonia:\t$no_brain_genes_4_in_spg ($pc_brain_genes_4_in_spg%)\n";
+print OUT1 "no. of genes with protein expression data, explicit staining for germ cells, and 4 or more specific associations (with the brain or a human-accelerated region) have protein-level expression in spermatocytes:\t$no_brain_genes_4_in_scyte ($pc_brain_genes_4_in_scyte%)\n";
+print OUT1 "no. of genes with protein expression data, explicit staining for germ cells, and 4 or more specific associations (with the brain or a human-accelerated region) have protein-level expression in spermatids:\t$no_brain_genes_4_in_stid ($pc_brain_genes_4_in_stid%)\n";
+print OUT1 "\n";
+print OUT1 "no. of genes with protein expression data, explicit staining for germ cells, and 2 or more specific associations (with the brain or a human-accelerated region) that have protein-level expression ONLY in spermatogonia:\t$no_brain_genes_2_only_in_spg ($pc_brain_genes_2_only_in_spg%)\n";
+print OUT1 "no. of genes with protein expression data, explicit staining for germ cells, and 3 or more specific associations (with the brain or a human-accelerated region) that have protein-level expression ONLY in spermatogonia:\t$no_brain_genes_3_only_in_spg ($pc_brain_genes_3_only_in_spg%)\n";
+print OUT1 "no. of genes with protein expression data, explicit staining for germ cells, and 4 or more specific associations (with the brain or a human-accelerated region) that have protein-level expression ONLY in spermatogonia:\t$no_brain_genes_4_only_in_spg ($pc_brain_genes_4_only_in_spg%)\n";
+print OUT1 "\n";
+print OUT1 "no. of genes with protein expression data, explicit staining for germ cells, and 2 or more specific associations (with the brain or a human-accelerated region) that have protein-level expression ONLY in spermatocytes:\t$no_brain_genes_2_only_in_scyte ($pc_brain_genes_2_only_in_scyte%)\n";
+print OUT1 "no. of genes with protein expression data, explicit staining for germ cells, and 3 or more specific associations (with the brain or a human-accelerated region) that have protein-level expression ONLY in spermatocytes:\t$no_brain_genes_3_only_in_scyte ($pc_brain_genes_3_only_in_scyte%)\n";
+print OUT1 "no. of genes with protein expression data, explicit staining for germ cells, and 4 or more specific associations (with the brain or a human-accelerated region) that have protein-level expression ONLY in spermatocytes:\t$no_brain_genes_4_only_in_scyte ($pc_brain_genes_4_only_in_scyte%)\n";
+print OUT1 "\n";
+print OUT1 "no. of genes with protein expression data, explicit staining for germ cells, and 2 or more specific associations (with the brain or a human-accelerated region) that have protein-level expression ONLY in spermatids:\t$no_brain_genes_2_only_in_stid ($pc_brain_genes_2_only_in_stid%)\n";
+print OUT1 "no. of genes with protein expression data, explicit staining for germ cells, and 3 or more specific associations (with the brain or a human-accelerated region) that have protein-level expression ONLY in spermatids:\t$no_brain_genes_3_only_in_stid ($pc_brain_genes_3_only_in_stid%)\n";
+print OUT1 "no. of genes with protein expression data, explicit staining for germ cells, and 4 or more specific associations (with the brain or a human-accelerated region) that have protein-level expression ONLY in spermatids:\t$no_brain_genes_4_only_in_stid ($pc_brain_genes_4_only_in_stid%)\n";
+close(OUT1) or die $!;
+
+# SUMMARISE THE KEY FIGURES IN ORDER TO MAKE A BARPLOT SUMMARISING THE GERMLINE EXPRESSION OF BRAIN-ASSOCIATED GENES
+print OUT2 "total with IHC data\t$no_of_genes_seen_excl_no_data\n";
+print OUT2 "IHC for 2 cell types\t$no_stained_for_ducts\n";
+print OUT2 "IHC for 8 cell types\t$no_stained_for_germ_cells\n";
+print OUT2 "in somatic cells\t$no_expressed_in_soma\n";
+print OUT2 "in germ cells or ducts\t$no_prob_or_def_in_germline\n";
+print OUT2 "in germ cells\t$no_expressed_in_germline\n";
+print OUT2 "in spermatogonia\t$no_expressed_in_spg\n";
+print OUT2 "in spermatocytes\t$no_expressed_in_scyte\n";
+print OUT2 "in spermatids\t$no_expressed_in_stid\n";
+close(OUT2) or die $!;
 
 print "COMPLETE. Did we use a conservative gene list? $conservative\n";
 
