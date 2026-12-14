@@ -1,8 +1,8 @@
 =head
 
-AFTER USAGE, RUN R:
+AFTER USAGE:
 
-# the following code produces Supplementary Figure 10: bar plots of the number of genes per brain phenotype that are expressed at the protein level in each tissue
+# the following code produces Figure 3: bar plots of the number of genes per brain phenotype that are expressed at the protein level in each tissue
 
 library(tidyverse)
 library(ggpubr)
@@ -11,55 +11,73 @@ theme_set(theme_bw())
 
 df<-read.table('C:/Users/User/Desktop/testis_brain/protein_exp_of_brain_genes_in_HPA/data_for_making_barplot_of_protein_expression_of_macrocephaly_associated_genes.txt',header=T,sep='\t')
 df$Tissue <- factor(df$Tissue, levels=rev(sort(df$Tissue)))
-fig10a <- ggplot(df, aes(x=Number, y=Tissue, fill=Tissue)) + geom_bar(stat="identity") + xlab('Number of proteins') + ylab('Tissue') + theme(legend.position = "none") + scale_fill_manual(values=c("caudate" = "blue", "cerebellum" = "blue", "cerebral cortex" = "blue", "choroid plexus" = "blue", "dorsal raphe" = "blue", "hippocampus" = "blue", "substantia nigra" = "blue", "testis" = "red")) + ggtitle("A. Macrocephaly/megalencephaly (n = 399)")
+df.sub <- subset(df,df$Tissue == 'testis')
+testis_num <- df.sub$Number
+fig3a <- ggplot(df, aes(x=Number, y=Tissue, fill=Tissue)) + geom_bar(stat="identity") + xlab('Number of proteins') + ylab('Tissue') + theme(legend.position = "none") + scale_fill_manual(values=c("caudate" = "blue", "cerebellum" = "blue", "cerebral cortex" = "blue", "choroid plexus" = "blue", "dorsal raphe" = "blue", "hippocampus" = "blue", "substantia nigra" = "blue", "testis" = "red")) + ggtitle("A. Macrocephaly/megalencephaly (n = 399)") + geom_vline(xintercept=testis_num, linetype="dashed", color='black')
 
 df<-read.table('C:/Users/User/Desktop/testis_brain/protein_exp_of_brain_genes_in_HPA/data_for_making_barplot_of_protein_expression_of_autism_associated_genes.txt',header=T,sep='\t')
 df$Tissue <- factor(df$Tissue, levels=rev(sort(df$Tissue)))
-fig10b <- ggplot(df, aes(x=Number, y=Tissue, fill=Tissue)) + geom_bar(stat="identity") + xlab('Number of proteins') + ylab('Tissue') + theme(legend.position = "none") + scale_fill_manual(values=c("caudate" = "blue", "cerebellum" = "blue", "cerebral cortex" = "blue", "choroid plexus" = "blue", "dorsal raphe" = "blue", "hippocampus" = "blue", "substantia nigra" = "blue", "testis" = "red")) + ggtitle("B. Autism (n = 2562)")
+df.sub <- subset(df,df$Tissue == 'testis')
+testis_num <- df.sub$Number
+fig3b <- ggplot(df, aes(x=Number, y=Tissue, fill=Tissue)) + geom_bar(stat="identity") + xlab('Number of proteins') + ylab('Tissue') + theme(legend.position = "none") + scale_fill_manual(values=c("caudate" = "blue", "cerebellum" = "blue", "cerebral cortex" = "blue", "choroid plexus" = "blue", "dorsal raphe" = "blue", "hippocampus" = "blue", "substantia nigra" = "blue", "testis" = "red")) + ggtitle("B. Autism (n = 2562)") + geom_vline(xintercept=testis_num, linetype="dashed", color='black')
 
 df<-read.table('C:/Users/User/Desktop/testis_brain/protein_exp_of_brain_genes_in_HPA/data_for_making_barplot_of_protein_expression_of_schizo_associated_genes.txt',header=T,sep='\t')
 df$Tissue <- factor(df$Tissue, levels=rev(sort(df$Tissue)))
-fig10c <- ggplot(df, aes(x=Number, y=Tissue, fill=Tissue)) + geom_bar(stat="identity") + xlab('Number of proteins') + ylab('Tissue') + theme(legend.position = "none") + scale_fill_manual(values=c("caudate" = "blue", "cerebellum" = "blue", "cerebral cortex" = "blue", "choroid plexus" = "blue", "dorsal raphe" = "blue", "hippocampus" = "blue", "substantia nigra" = "blue", "testis" = "red")) + ggtitle("C. Schizophrenia (n = 345)")
+df.sub <- subset(df,df$Tissue == 'testis')
+testis_num <- df.sub$Number
+fig3c <- ggplot(df, aes(x=Number, y=Tissue, fill=Tissue)) + geom_bar(stat="identity") + xlab('Number of proteins') + ylab('Tissue') + theme(legend.position = "none") + scale_fill_manual(values=c("caudate" = "blue", "cerebellum" = "blue", "cerebral cortex" = "blue", "choroid plexus" = "blue", "dorsal raphe" = "blue", "hippocampus" = "blue", "substantia nigra" = "blue", "testis" = "red")) + ggtitle("C. Schizophrenia (n = 345)") + geom_vline(xintercept=testis_num, linetype="dashed", color='black')
 
 df<-read.table('C:/Users/User/Desktop/testis_brain/protein_exp_of_brain_genes_in_HPA/data_for_making_barplot_of_protein_expression_of_epilepsy_associated_genes.txt',header=T,sep='\t')
 df$Tissue <- factor(df$Tissue, levels=rev(sort(df$Tissue)))
-fig10d <- ggplot(df, aes(x=Number, y=Tissue, fill=Tissue)) + geom_bar(stat="identity") + xlab('Number of proteins') + ylab('Tissue') + theme(legend.position = "none") + scale_fill_manual(values=c("caudate" = "blue", "cerebellum" = "blue", "cerebral cortex" = "blue", "choroid plexus" = "blue", "dorsal raphe" = "blue", "hippocampus" = "blue", "substantia nigra" = "blue", "testis" = "red")) + ggtitle("D. Epilepsy (n = 3372)")
+df.sub <- subset(df,df$Tissue == 'testis')
+testis_num <- df.sub$Number
+fig3d <- ggplot(df, aes(x=Number, y=Tissue, fill=Tissue)) + geom_bar(stat="identity") + xlab('Number of proteins') + ylab('Tissue') + theme(legend.position = "none") + scale_fill_manual(values=c("caudate" = "blue", "cerebellum" = "blue", "cerebral cortex" = "blue", "choroid plexus" = "blue", "dorsal raphe" = "blue", "hippocampus" = "blue", "substantia nigra" = "blue", "testis" = "red")) + ggtitle("D. Epilepsy (n = 3372)") + geom_vline(xintercept=testis_num, linetype="dashed", color='black')
 
 df<-read.table('C:/Users/User/Desktop/testis_brain/protein_exp_of_brain_genes_in_HPA/data_for_making_barplot_of_protein_expression_of_iq_associated_genes.txt',header=T,sep='\t')
 df$Tissue <- factor(df$Tissue, levels=rev(sort(df$Tissue)))
-fig10e <- ggplot(df, aes(x=Number, y=Tissue, fill=Tissue)) + geom_bar(stat="identity") + xlab('Number of proteins') + ylab('Tissue') + theme(legend.position = "none") + scale_fill_manual(values=c("caudate" = "blue", "cerebellum" = "blue", "cerebral cortex" = "blue", "choroid plexus" = "blue", "dorsal raphe" = "blue", "hippocampus" = "blue", "substantia nigra" = "blue", "testis" = "red")) + ggtitle("E. IQ/educational attainment (n = 2303)")
+df.sub <- subset(df,df$Tissue == 'testis')
+testis_num <- df.sub$Number
+fig3e <- ggplot(df, aes(x=Number, y=Tissue, fill=Tissue)) + geom_bar(stat="identity") + xlab('Number of proteins') + ylab('Tissue') + theme(legend.position = "none") + scale_fill_manual(values=c("caudate" = "blue", "cerebellum" = "blue", "cerebral cortex" = "blue", "choroid plexus" = "blue", "dorsal raphe" = "blue", "hippocampus" = "blue", "substantia nigra" = "blue", "testis" = "red")) + ggtitle("E. IQ/educational attainment (n = 2303)") + geom_vline(xintercept=testis_num, linetype="dashed", color='black')
 
 df<-read.table('C:/Users/User/Desktop/testis_brain/protein_exp_of_brain_genes_in_HPA/data_for_making_barplot_of_protein_expression_of_brain_weight_associated_genes.txt',header=T,sep='\t')
 df$Tissue <- factor(df$Tissue, levels=rev(sort(df$Tissue)))
-fig10f <- ggplot(df, aes(x=Number, y=Tissue, fill=Tissue)) + geom_bar(stat="identity") + xlab('Number of proteins') + ylab('Tissue') + theme(legend.position = "none") + scale_fill_manual(values=c("caudate" = "blue", "cerebellum" = "blue", "cerebral cortex" = "blue", "choroid plexus" = "blue", "dorsal raphe" = "blue", "hippocampus" = "blue", "substantia nigra" = "blue", "testis" = "red")) + ggtitle("F. Brain weight (n = 879)")
+df.sub <- subset(df,df$Tissue == 'testis')
+testis_num <- df.sub$Number
+fig3f <- ggplot(df, aes(x=Number, y=Tissue, fill=Tissue)) + geom_bar(stat="identity") + xlab('Number of proteins') + ylab('Tissue') + theme(legend.position = "none") + scale_fill_manual(values=c("caudate" = "blue", "cerebellum" = "blue", "cerebral cortex" = "blue", "choroid plexus" = "blue", "dorsal raphe" = "blue", "hippocampus" = "blue", "substantia nigra" = "blue", "testis" = "red")) + ggtitle("F. Brain weight (n = 879)") + geom_vline(xintercept=testis_num, linetype="dashed", color='black')
 
 df<-read.table('C:/Users/User/Desktop/testis_brain/protein_exp_of_brain_genes_in_HPA/data_for_making_barplot_of_protein_expression_of_har_associated_genes.txt',header=T,sep='\t')
 df$Tissue <- factor(df$Tissue, levels=rev(sort(df$Tissue)))
-fig10g <- ggplot(df, aes(x=Number, y=Tissue, fill=Tissue)) + geom_bar(stat="identity") + xlab('Number of proteins') + ylab('Tissue') + theme(legend.position = "none") + scale_fill_manual(values=c("caudate" = "blue", "cerebellum" = "blue", "cerebral cortex" = "blue", "choroid plexus" = "blue", "dorsal raphe" = "blue", "hippocampus" = "blue", "substantia nigra" = "blue", "testis" = "red")) + ggtitle("G. Human-accelerated regions (n = 1608)")
+df.sub <- subset(df,df$Tissue == 'testis')
+testis_num <- df.sub$Number
+fig3g <- ggplot(df, aes(x=Number, y=Tissue, fill=Tissue)) + geom_bar(stat="identity") + xlab('Number of proteins') + ylab('Tissue') + theme(legend.position = "none") + scale_fill_manual(values=c("caudate" = "blue", "cerebellum" = "blue", "cerebral cortex" = "blue", "choroid plexus" = "blue", "dorsal raphe" = "blue", "hippocampus" = "blue", "substantia nigra" = "blue", "testis" = "red")) + ggtitle("G. Human-accelerated regions (n = 1608)") + geom_vline(xintercept=testis_num, linetype="dashed", color='black')
 
 df<-read.table('C:/Users/User/Desktop/testis_brain/protein_exp_of_brain_genes_in_HPA/data_for_making_barplot_of_protein_expression_of_2_or_more_explicit_genes.txt',header=T,sep='\t')
 df$Tissue <- factor(df$Tissue, levels=rev(sort(df$Tissue)))
-fig10h <- ggplot(df, aes(x=Number, y=Tissue, fill=Tissue)) + geom_bar(stat="identity") + xlab('Number of proteins') + ylab('Tissue') + theme(legend.position = "none") + scale_fill_manual(values=c("caudate" = "blue", "cerebellum" = "blue", "cerebral cortex" = "blue", "choroid plexus" = "blue", "dorsal raphe" = "blue", "hippocampus" = "blue", "substantia nigra" = "blue", "testis" = "red")) + ggtitle("H. 2 or more associations (n = 1987)")
+df.sub <- subset(df,df$Tissue == 'testis')
+testis_num <- df.sub$Number
+fig3h <- ggplot(df, aes(x=Number, y=Tissue, fill=Tissue)) + geom_bar(stat="identity") + xlab('Number of proteins') + ylab('Tissue') + theme(legend.position = "none") + scale_fill_manual(values=c("caudate" = "blue", "cerebellum" = "blue", "cerebral cortex" = "blue", "choroid plexus" = "blue", "dorsal raphe" = "blue", "hippocampus" = "blue", "substantia nigra" = "blue", "testis" = "red")) + ggtitle("H. 2 or more associations (n = 1987)") + geom_vline(xintercept=testis_num, linetype="dashed", color='black')
 
 df<-read.table('C:/Users/User/Desktop/testis_brain/protein_exp_of_brain_genes_in_HPA/data_for_making_barplot_of_protein_expression_of_3_or_more_explicit_genes.txt',header=T,sep='\t')
 df$Tissue <- factor(df$Tissue, levels=rev(sort(df$Tissue)))
-fig10i <- ggplot(df, aes(x=Number, y=Tissue, fill=Tissue)) + geom_bar(stat="identity") + xlab('Number of proteins') + ylab('Tissue') + theme(legend.position = "none") + scale_fill_manual(values=c("caudate" = "blue", "cerebellum" = "blue", "cerebral cortex" = "blue", "choroid plexus" = "blue", "dorsal raphe" = "blue", "hippocampus" = "blue", "substantia nigra" = "blue", "testis" = "red")) + ggtitle("I. 3 or more associations (n = 271)")
+df.sub <- subset(df,df$Tissue == 'testis')
+testis_num <- df.sub$Number
+fig3i <- ggplot(df, aes(x=Number, y=Tissue, fill=Tissue)) + geom_bar(stat="identity") + xlab('Number of proteins') + ylab('Tissue') + theme(legend.position = "none") + scale_fill_manual(values=c("caudate" = "blue", "cerebellum" = "blue", "cerebral cortex" = "blue", "choroid plexus" = "blue", "dorsal raphe" = "blue", "hippocampus" = "blue", "substantia nigra" = "blue", "testis" = "red")) + ggtitle("I. 3 or more associations (n = 271)") + geom_vline(xintercept=testis_num, linetype="dashed", color='black')
 
-png(file="C:/Users/User/Desktop/testis_brain/Documents/Supplementary Figure 10.png",width=16,height=20,units='in',res=300) # see http://www.sthda.com/english/articles/24-ggpubr-publication-ready-plots/81-ggplot2-easy-way-to-mix-multiple-graphs-on-the-same-page/
+png(file="C:/Users/User/Desktop/testis_brain/Documents/Figure 3.png",width=16,height=20,units='in',res=300) # see http://www.sthda.com/english/articles/24-ggpubr-publication-ready-plots/81-ggplot2-easy-way-to-mix-multiple-graphs-on-the-same-page/
 grid.newpage()
 pushViewport(viewport(layout = grid.layout(nrow=3,ncol=3)))
 define_region <- function(row, col){
   viewport(layout.pos.row = row, layout.pos.col = col)
 } 
-print(fig10a, vp = define_region(row=1,col=1))
-print(fig10b, vp = define_region(row=1,col=2))
-print(fig10c, vp = define_region(row=1,col=3))
-print(fig10d, vp = define_region(row=2,col=1))
-print(fig10e, vp = define_region(row=2,col=2))
-print(fig10f, vp = define_region(row=2,col=3))
-print(fig10g, vp = define_region(row=3,col=1))
-print(fig10h, vp = define_region(row=3,col=2))
-print(fig10i, vp = define_region(row=3,col=3))
+print(fig3a, vp = define_region(row=1,col=1))
+print(fig3b, vp = define_region(row=1,col=2))
+print(fig3c, vp = define_region(row=1,col=3))
+print(fig3d, vp = define_region(row=2,col=1))
+print(fig3e, vp = define_region(row=2,col=2))
+print(fig3f, vp = define_region(row=2,col=3))
+print(fig3g, vp = define_region(row=3,col=1))
+print(fig3h, vp = define_region(row=3,col=2))
+print(fig3i, vp = define_region(row=3,col=3))
 dev.off()
 
 =cut
@@ -68,8 +86,8 @@ use strict;
 use warnings;
 
 # REQUIREMENTS
-my $in_file1 = 'HPA/normal_tissue.tsv'; # from https://v23.proteinatlas.org/about/download # protein-level expression per cell type
-my $in_file2 = 'germline_expression_at_protein_level_of_brain_associated_genes.txt'; # from 8.summarise_germline_protein_expression_of_brain_genes.pl
+my $in_file1 = 'HPA/v23/normal_tissue.tsv'; # from https://v23.proteinatlas.org/about/download # protein-level expression per cell type
+my $in_file2 = 'germline_expression_at_protein_level_of_brain_associated_genes.txt'; # from 2.summarise_germline_protein_expression_of_brain_genes.pl
 if (!(-e($in_file1))) { print "ERROR: cannot find $in_file1\n"; exit 1; }
 if (!(-e($in_file2))) { print "ERROR: cannot find $in_file2\n"; exit 1; }
 
