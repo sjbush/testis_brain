@@ -2,7 +2,7 @@ use strict;
 use warnings;
 
 # REQUIREMENTS
-my $in_file1 = 'HPA/normal_tissue.tsv'; # from https://v23.proteinatlas.org/about/download
+my $in_file1 = 'HPA/v23/normal_tissue.tsv'; # from https://v23.proteinatlas.org/about/download
 my $in_file2 = 'Ens112.gene_annotations.txt'; # from Ensembl BioMart (GRCh38.p14): Gene stable ID, Gene name, Gene description, Chromosome/scaffold name, Gene start (bp), Gene end (bp), Strand, Gene type, Phenotype description, Source name
 if (!(-e($in_file1))) { print "ERROR: cannot find $in_file1\n"; exit 1; }
 if (!(-e($in_file2))) { print "ERROR: cannot find $in_file2\n"; exit 1; }
