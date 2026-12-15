@@ -43,9 +43,9 @@ print OUT1 "If protein is only expressed in one testicular cell type (somatic or
 print OUT1 "If protein is only expressed in one germ cell type, what is it? (given only when staining was performed for specific germ cell types)\t";
 print OUT1 "Reference(s)\t";
 print OUT1 "Associated with macrocephaly or megalencephaly (in Bastos 2022 or DeCasien 2022)? [explicit brain-associated phenotype]\t";
-print OUT1 "Associated with autism (in Qiu 2022, Rylaarsdam 2019, Sanders 2015, Satterstrom 2020 or SFARI 2025)? [explicit brain-associated phenotype]\t";
+print OUT1 "Associated with autism (in Dhindsa 2025, Qiu 2022, Rylaarsdam 2019, Sanders 2015, Satterstrom 2020 or SFARI 2025)? [explicit brain-associated phenotype]\t";
 print OUT1 "Associated with schizophrenia (in Ripke 2014, Singh 2022 or Owen 2023)? [explicit brain-associated phenotype]\t";
-print OUT1 "Associated with epilepsy (in Perucca 2020, Thakran 2020 or Rastin 2023)? [explicit brain-associated phenotype]\t";
+print OUT1 "Associated with epilepsy (in Dhindsa 2025, Perucca 2020, Thakran 2020 or Rastin 2023)? [explicit brain-associated phenotype]\t";
 print OUT1 "Associated with brain weight (in Boddy 2017 or Seidlitz 2023)? [explicit brain-associated phenotype]\t";
 print OUT1 "Associated with intelligence or educational attainment (in Lee 2018 or Savage 2018) [suggestive brain-associated phenotype]?\t"; # if $conservative eq 'yes', this column will always be empty
 print OUT1 "Associated with a human-accelerated region (in Wei 2019)? [suggestive brain-associated phenotype]\t"; # if $conservative eq 'yes', this column will always be empty
