@@ -12,7 +12,7 @@ my $fatal    = 0;
 if (!(-e($in_file1))) { $fatal++; print "ERROR: cannot find $in_file1\n"; }
 if (!(-e($in_file2))) { $fatal++; print "ERROR: cannot find $in_file2\n"; }
 if (!(-e($in_file3))) { $fatal++; print "ERROR: cannot find $in_file3\n"; }
-if (!(-e($in_file4))) { $fatal++; print "ERROR: cannot find $in_file3\n"; }
+if (!(-e($in_file4))) { $fatal++; print "ERROR: cannot find $in_file4\n"; }
 exit 1 if ($fatal > 0);
 
 # PARAMETERS
